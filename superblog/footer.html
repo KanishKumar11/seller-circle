@@ -59,7 +59,8 @@
   }
   function load(){
     if(window.__scFeed){enrich();return;}
-    fetch("/blog/rss.xml").then(function(r){return r.text();}).then(function(t){
+    function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});}
+    get("/blog/rss.xml").catch(function(){return get("/rss.xml");}).then(function(t){
       var x=new DOMParser().parseFromString(t,"text/xml"),m={};
       x.querySelectorAll("item").forEach(function(it){
         var l=it.querySelector("link"),d=it.querySelector("description"),e=it.querySelector("enclosure");
