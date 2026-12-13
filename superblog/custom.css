@@ -1,8 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap");
+
 /* =====================================================================
    Seller Circle × Superblog — Custom CSS
    Paste into: Superblog → Settings → Custom CSS
-   Makes www.sellercircle.in/blog match the main site (header, footer,
-   font, brand colours). Header/footer markup comes from footer.html.
+   Styles the Custom Header HTML (header.html) and Custom Footer HTML
+   (footer.html) so www.sellercircle.in/blog matches the main site.
    ===================================================================== */
 
 /* ---------- 1. Brand theme for Superblog's own content ---------- */
@@ -25,17 +27,7 @@ body {
   overflow-x: hidden;
 }
 
-/* ---------- 2. Hide Superblog's default header & footer ---------- */
-/* Only once our own header is mounted, so the page never ends up bare. */
-html.sc-chrome [data-sb-chrome] {
-  display: none !important;
-}
-/* Keep the cookie popup usable even though its wrapper is hidden. */
-html.sc-chrome #cookie-consent {
-  position: fixed;
-}
-
-/* ---------- 3. Shared ---------- */
+/* ---------- 2. Shared ---------- */
 .sc-wrap { max-width: 80rem; margin: 0 auto; }
 #sc-header, #sc-header *, #sc-footer, #sc-footer *, #sc-sec, #sc-sec *, #sc-drawer, #sc-drawer * {
   box-sizing: border-box;
@@ -73,16 +65,16 @@ html.sc-chrome #cookie-consent {
 .sc-menu { display: flex; align-items: center; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
 .sc-menu > li { position: relative; }
 .sc-menu > li > a,
-.sc-menu > li > button {
+.sc-menu > li > .sc-trig {
   display: inline-flex; align-items: center; gap: .25rem;
   background: transparent; border: 0; cursor: pointer; padding: .5rem 1rem;
   color: #fff !important; font-weight: 700; font-size: 1rem; text-transform: uppercase;
   transition: transform .2s ease-in-out;
 }
 .sc-menu > li > a:hover { transform: translateY(-4px); filter: drop-shadow(0 20px 13px rgba(0,0,0,.03)) drop-shadow(0 8px 5px rgba(0,0,0,.08)); }
-.sc-menu > li > button svg { width: 12px; height: 12px; transition: transform .2s; }
-.sc-menu > li:hover > button svg,
-.sc-menu > li:focus-within > button svg { transform: rotate(180deg); }
+.sc-menu > li > .sc-trig svg { width: 12px; height: 12px; transition: transform .2s; }
+.sc-menu > li:hover > .sc-trig svg,
+.sc-menu > li:focus-within > .sc-trig svg { transform: rotate(180deg); }
 
 .sc-drop {
   position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
@@ -101,6 +93,7 @@ html.sc-chrome #cookie-consent {
 .sc-drop b { display: block; font-size: 1.25rem; font-weight: 700; color: #374151; text-transform: uppercase; }
 .sc-drop small { display: block; font-size: .875rem; font-weight: 700; color: #4b5563; text-transform: capitalize; }
 
+.sc-toggle { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
 .sc-burger { display: none; background: none; border: 0; color: #fff; cursor: pointer; padding: 0; }
 .sc-burger svg { width: 24px; height: 24px; }
 
@@ -113,13 +106,14 @@ html.sc-chrome #cookie-consent {
 }
 #sc-sec.sc-show { transform: none; }
 #sc-sec .sc-menu > li > a,
-#sc-sec .sc-menu > li > button { color: #000 !important; }
+#sc-sec .sc-menu > li > .sc-trig { color: #000 !important; }
 #sc-sec .sc-burger { color: #000; }
 
 /* ---------- 6. Mobile drawer ---------- */
 #sc-drawer { position: fixed; inset: 0; z-index: 1000; display: none; }
-#sc-drawer.sc-open { display: block; }
-.sc-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.8); }
+.sc-toggle:checked ~ #sc-drawer { display: block; }
+.sc-toggle:checked ~ #sc-header, .sc-toggle:checked ~ #sc-sec { z-index: 1; }
+.sc-scrim { cursor: pointer; position: absolute; inset: 0; background: rgba(0,0,0,.8); }
 .sc-panel {
   position: absolute; top: 0; right: 0; bottom: 0; width: 75%; max-width: 24rem;
   background: var(--sc-sky); color: #fff; padding: 3rem 1.5rem 1.5rem; overflow-y: auto;
