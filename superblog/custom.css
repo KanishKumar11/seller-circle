@@ -20,7 +20,7 @@ body {
   overflow-x: hidden;
 }
 
-/* ---- Blog cards: match the main site's BlogCard3 (flat white, image left, yellow "Read Blog" button) ---- */
+/* ---- Blog cards: match the main site's BlogCard3 (flat white, image left, brand-blue "Read Blog" button) ---- */
 main article.group {
   background: #fff; border: 1px solid #e5e7eb; border-radius: 0; padding: 0; box-shadow: none; transition: box-shadow .2s ease;
 }
@@ -33,9 +33,9 @@ main article.group span.rounded-selector { background: #f3f4f6; color: #374151; 
 main article.group > a { padding: 1.5rem; }
 main article.group > a::after {
   content: "Read Blog"; display: block; width: max-content; margin: 1.25rem -1.5rem -1.5rem auto; padding: .75rem 1.25rem;
-  background: #fde047; color: #111827; font-size: .75rem; font-weight: 700; text-transform: uppercase; transition: background .2s;
+  background: var(--color-secondary); color: #fff; font-size: .75rem; font-weight: 700; text-transform: uppercase; transition: background .2s;
 }
-main article.group:hover > a::after { background: #facc15; }
+main article.group:hover > a::after { background: var(--color-primary); }
 main article.overflow-hidden > a { padding: 0; }
 main article.overflow-hidden > a::after { margin: 0; justify-self: end; }
 @media (min-width: 768px) {
@@ -58,9 +58,9 @@ main section.rounded-box li a > span { padding: 1.25rem 1.5rem 3.5rem; display: 
 main section.rounded-box li a span.font-bold { color: #111827; text-transform: uppercase; font-size: 1.05rem; line-height: 1.3; }
 main section.rounded-box li a::after {
   content: "Read Blog"; position: absolute; right: 0; bottom: 0; padding: .75rem 1.25rem;
-  background: #fde047; color: #111827; font-size: .75rem; font-weight: 700; text-transform: uppercase; transition: background .2s;
+  background: var(--color-secondary); color: #fff; font-size: .75rem; font-weight: 700; text-transform: uppercase; transition: background .2s;
 }
-main section.rounded-box li a:hover::after { background: #facc15; }
+main section.rounded-box li a:hover::after { background: var(--color-primary); }
 @media (max-width: 639px) { main section.rounded-box li a img { width: 7rem; min-height: 8rem; } }
 /* Feature image on the small cards + description on All Posts cards (injected by the script in footer.html from /blog/rss.xml) */
 main article.group > a > .sc-img { margin: -1.5rem -1.5rem 1.25rem; aspect-ratio: 16 / 10; overflow: hidden; background: #f3f4f6; }
