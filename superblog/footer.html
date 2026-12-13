@@ -1,0 +1,191 @@
+<!--
+  Seller Circle × Superblog — Footer code (goes before </body>)
+  Paste into: Superblog → Settings → Footer code / Body scripts
+  Injects the main site's header + footer and hides Superblog's own.
+  Needs custom.css. Safe to run more than once (Turbo navigations).
+-->
+<script>
+(function () {
+  var SITE = "https://www.sellercircle.in";
+
+  var services = [
+    ["Full Service Management", "Growth & Scale up Management", "/full-service-management", "Growth and scale management Operations - advertising"],
+    ["Amazon Advertising", "Amazon Advertising Services", "/amazon-advertising", "Grow your business with amazon search ads full funnel strategy"],
+    ["Amazon DSP Services", "Amazon DSP Services", "/amazon-dsp-services", "Your Brand on Amazon and Beyond"],
+    ["Creative Services", "Amazon Creative Storytelling", "/creative-services", "Storytelling through A+,Brand Video , Product images"],
+    ["Marketplace Expansion", "Marketplaces Advertising", "/marketplaces-expansion", "Advertising managed for other Marketplaces"],
+    ["Strategy & Consulting", "Strategy and Consulting", "/strategy-and-consulting", "Expert Strategist to work with you"],
+    ["Global Launch", "Global Launch Strategy", "/global-launch", "Taking Your Brand To Global Audience"]
+  ];
+
+  var nav = [
+    { name: "About", sub: [
+      ["Company", "/about", "We're Your sales Growth Partner"],
+      ["Careers", "/careers", "Join Us"]
+    ] },
+    { name: "Service", sub: services.map(function (s) { return [s[0], s[2], s[3]]; }) },
+    { name: "Resources", sub: [
+      ["Our Blog", "/blog", "Latest on Advertising"],
+      ["Case Study", "/case-studies", "Celebrating strategy and success"],
+      ["Newsletter", "/newsletter", "Join our Tribe"],
+      ["SellerCircle.io", "/sellercircle-io", "Data-driven seller growth"]
+    ] },
+    { name: "Pricing", link: "/pricing" }
+  ];
+
+  function svg(body, extra) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || "") + ">" + body + "</svg>";
+  }
+  var I = {
+    chevron: svg('<path d="m6 9 6 6 6-6"/>'),
+    menu: svg('<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>'),
+    mail: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
+    phone: svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+    linkedin: svg('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'),
+    instagram: svg('<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>'),
+    facebook: svg('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'),
+    pinterest: svg('<circle cx="12" cy="12" r="10"/><path d="M11 21l2-9"/><path d="M9.5 14.5c-1-1-1.5-2-1.5-3.5a4 4 0 0 1 8 0c0 2.5-1.5 4.5-3.5 4.5-1 0-1.7-.6-1.5-1.6"/>')
+  };
+
+  function url(p) { return /^https?:/.test(p) ? p : SITE + p; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function desktopMenu() {
+    return '<ul class="sc-menu">' + nav.map(function (item) {
+      if (!item.sub) return '<li><a href="' + url(item.link) + '">' + esc(item.name) + "</a></li>";
+      return '<li><button type="button" aria-haspopup="true">' + esc(item.name) + " " + I.chevron + "</button>" +
+        '<div class="sc-drop"><ul>' + item.sub.map(function (s) {
+          return '<li><a href="' + url(s[1]) + '"><b>' + esc(s[0]) + "</b><small>" + esc(s[2]) + "</small></a></li>";
+        }).join("") + "</ul></div></li>";
+    }).join("") + "</ul>";
+  }
+
+  function bar(dark) {
+    return '<div class="sc-wrap sc-bar">' +
+      '<a class="sc-logo" href="' + SITE + '/"><img src="' + SITE + (dark ? "/logo-dark.svg" : "/logo.svg") + '" alt="Seller Circle" width="500" height="100"></a>' +
+      '<div class="sc-right">' + desktopMenu() +
+      '<a class="sc-btn" href="' + SITE + '/contact">Let&#39;s Talk</a>' +
+      '<button type="button" class="sc-burger" data-sc-open aria-label="Open menu">' + I.menu + "</button>" +
+      "</div></div>";
+  }
+
+  function headerHTML() {
+    return '<div class="sc-wrap sc-topbar"><a href="mailto:hello@sellercircle.in">' + I.mail + "Hello@Sellercircle.in</a></div>" + bar(false);
+  }
+
+  function drawerHTML() {
+    return '<div class="sc-scrim" data-sc-close></div><div class="sc-panel" role="dialog" aria-modal="true" aria-label="Menu">' +
+      '<button type="button" class="sc-close" data-sc-close aria-label="Close menu">&times;</button>' +
+      '<ul class="sc-mlist">' + nav.map(function (item) {
+        if (!item.sub) return '<li><a href="' + url(item.link) + '">' + esc(item.name) + "</a></li>";
+        return "<li><details><summary>" + esc(item.name) + " " + I.chevron.replace("<svg", '<svg width="18" height="18"') + "</summary><ul>" +
+          item.sub.map(function (s) {
+            return '<li><a href="' + url(s[1]) + '"><b>' + esc(s[0]) + "</b><small>" + esc(s[2]) + "</small></a></li>";
+          }).join("") + "</ul></details></li>";
+      }).join("") +
+      '<li><a class="sc-btn" href="' + SITE + '/contact">Let&#39;s Talk</a></li></ul></div>';
+  }
+
+  function col(title, links) {
+    return '<div class="sc-col"><h4>' + esc(title) + "</h4>" + links.map(function (l) {
+      return '<a href="' + url(l[1]) + '">' + esc(l[0]) + "</a>";
+    }).join("") + "</div>";
+  }
+
+  function footerHTML() {
+    return '<div class="sc-wrap sc-f-inner">' +
+      '<div class="sc-f-top">' +
+        '<div class="sc-badge"><img src="' + SITE + '/images/1.png" alt="" loading="lazy">Top 1%: A testament to our continued performance.</div>' +
+        '<div class="sc-f-logo"><img src="' + SITE + '/logo.svg" alt="Seller Circle" loading="lazy"></div>' +
+      "</div>" +
+      '<div class="sc-rule"></div>' +
+      '<div class="sc-f-main">' +
+        '<div class="sc-cta">' +
+          "<h3>Get a free Amazon growth audit</h3>" +
+          "<p>Tell us about your brand and our strategists will come back with a clear plan to grow your sales and advertising ROI.</p>" +
+          "<ul><li>Full-funnel advertising review</li><li>Catalog &amp; creative quick wins</li><li>Reply within 24 business hours</li></ul>" +
+          '<a class="sc-btn" href="' + SITE + '/contact">Request your free audit</a>' +
+        "</div>" +
+        '<div class="sc-f-side">' +
+          '<div class="sc-cols">' +
+            col("Services", services.map(function (s) { return [s[1], s[2]]; })) +
+            col("Quick Links", [["About Us", "/about"], ["Our Services", "/#services"], ["Careers", "/careers"], ["Contact Us", "/contact"], ["Pricing", "/pricing"]]) +
+            col("More", [["Terms & Conditions", "/privacy-policy"], ["Privacy Policy", "/privacy-policy"], ["FAQ", "/faq"], ["Creative examples", "/works"]]) +
+          "</div>" +
+          '<div class="sc-contacts">' +
+            "<h4>Our Contacts</h4>" +
+            "<p>Give us a call or drop by anytime, we endeavor to answer all enquiries within 24 hours on business days. We will be happy to answer your questions.</p>" +
+            '<div class="sc-crow">' +
+              '<div class="sc-reach">' +
+                '<div><span>' + I.mail + 'OUR MAILBOX:</span><a href="mailto:hello@sellercircle.in">Hello@Sellercircle.in</a></div>' +
+                '<div><span>' + I.phone + 'OUR PHONE:</span><a href="tel:+9108041688315">+91 080 4168 8315</a></div>' +
+              "</div>" +
+              '<div class="sc-social">' +
+                '<a href="https://www.linkedin.com/company/seller-circle/" target="_blank" rel="noopener">' + I.linkedin + "Linkedin</a>" +
+                '<a href="https://www.instagram.com/sellercircle.in" target="_blank" rel="noopener">' + I.instagram + "Instagram</a>" +
+                '<a href="https://www.facebook.com/sellercircle.in" target="_blank" rel="noopener">' + I.facebook + "Facebook</a>" +
+                "<span>" + I.pinterest + "Pinterest</span>" +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+      "</div>" +
+      '<div class="sc-rule sc-lg"></div>' +
+      '<div class="sc-copy">Copyright &copy; 2020 Seller Circle. All Rights Reserved.</div>' +
+    "</div>";
+  }
+
+  function el(tag, id, html) {
+    var n = document.createElement(tag);
+    n.id = id;
+    n.innerHTML = html;
+    return n;
+  }
+
+  function mount() {
+    var body = document.body;
+    if (!body) return;
+    if (!document.getElementById("sc-header")) body.insertBefore(el("header", "sc-header", headerHTML()), body.firstChild);
+    if (!document.getElementById("sc-sec")) body.appendChild(el("div", "sc-sec", bar(true)));
+    if (!document.getElementById("sc-drawer")) body.appendChild(el("div", "sc-drawer", drawerHTML()));
+    if (!document.getElementById("sc-footer")) {
+      var f = el("footer", "sc-footer", footerHTML());
+      var sb = document.querySelectorAll("[data-sb-chrome]");
+      var last = sb.length ? sb[sb.length - 1] : null;
+      if (last && last.parentNode) last.parentNode.insertBefore(f, last.nextSibling);
+      else body.appendChild(f);
+    }
+    document.documentElement.classList.add("sc-chrome");
+    onScroll();
+  }
+
+  function onScroll() {
+    var sec = document.getElementById("sc-sec");
+    if (sec) sec.classList.toggle("sc-show", window.scrollY > 200);
+  }
+
+  function setDrawer(open) {
+    var d = document.getElementById("sc-drawer");
+    if (!d) return;
+    d.classList.toggle("sc-open", open);
+    document.documentElement.style.overflow = open ? "hidden" : "";
+  }
+
+  if (!window.__scChrome) {
+    window.__scChrome = true;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("[data-sc-open]")) { e.preventDefault(); setDrawer(true); }
+      else if (t.closest("[data-sc-close]")) { e.preventDefault(); setDrawer(false); }
+      else if (t.closest("#sc-drawer a")) setDrawer(false);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setDrawer(false); });
+    ["DOMContentLoaded", "turbo:load", "turbo:render", "pageshow"].forEach(function (ev) {
+      (ev === "pageshow" ? window : document).addEventListener(ev, mount);
+    });
+  }
+  mount();
+})();
+</script>
