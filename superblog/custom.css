@@ -1,0 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap");
+
+/* Seller Circle x Superblog - Custom CSS (blog content: post cards, article, theme)
+   Paste into: Superblog -> Settings -> Custom CSS
+   Header/footer styles live inside header.html and footer.html. */
+
+/* Brand theme: Superblog's primary/secondary colours and fonts */
+:root,
+[data-theme] {
+  --color-primary: #0762c8;
+  --color-primary-content: #fff;
+  --color-secondary: hsl(199, 97%, 45%);
+  --color-accent: #0762c8;
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-post-headings: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+}
+body {
+  font-family: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
