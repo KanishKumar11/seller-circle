@@ -1,8 +1,20 @@
-import { createRequire } from 'module';
-
-const require = createRequire(import.meta.url);
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/blog",
+          destination: "https://sellercircleblog.superblog.click/",
+        },
+        {
+          source: "/blog/:slug*",
+          destination: "https://sellercircleblog.superblog.click/:slug*",
+        },
+      ],
+    };
+  },
+};
 
 export default nextConfig;
