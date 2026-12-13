@@ -16,7 +16,6 @@
 # production
 /build
 
-temp_auto_push.bat
 # misc
 .DS_Store
 *.pem
@@ -34,6 +33,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-.gitignore
-branch_structure.json
-config.bat
