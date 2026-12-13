@@ -145,8 +145,10 @@ const NavItems = [
     subItems: [
       {
         name: "Our Blog",
-        link: "/#",
+        link: "/blog",
         desc: "Latest on Advertising",
+        // Served by Superblog through a rewrite, so it needs a full page load.
+        external: true,
       },
       {
         name: "Case Study",
@@ -171,6 +173,14 @@ const NavItems = [
     link: "/pricing",
   },
 ];
+const SubItemLink = ({ subItem, children }) => {
+  const Tag = subItem.external ? "a" : Link;
+  return (
+    <Tag href={subItem.link} className="hover:bg-slate-100/70 block p-3">
+      {children}
+    </Tag>
+  );
+};
 const DesktopNav = () => {
   return (
     <div className="lg:block hidden">
@@ -187,10 +197,7 @@ const DesktopNav = () => {
                     <NavigationMenuList className="grid w-max text-left  p-6 ">
                       {item.subItems.map((subItem) => (
                         <NavigationMenuItem key={subItem.name}>
-                          <Link
-                            href={subItem.link}
-                            className="hover:bg-slate-100/70 block p-3"
-                          >
+                          <SubItemLink subItem={subItem}>
                             {" "}
                             <div
                               className={cn("text-xl font-bold text-gray-700 ")}
@@ -200,7 +207,7 @@ const DesktopNav = () => {
                             <p className="text-gray-600 text-sm capitalize">
                               {subItem.desc}
                             </p>
-                          </Link>
+                          </SubItemLink>
                         </NavigationMenuItem>
                       ))}
                     </NavigationMenuList>
@@ -238,10 +245,7 @@ const SecDesktopNav = () => {
                   <NavigationMenuList className="grid w-max text-left  p-6 ">
                     {item.subItems.map((subItem) => (
                       <NavigationMenuItem key={subItem.name}>
-                        <Link
-                          href={subItem.link}
-                          className="hover:bg-slate-100/70 block p-3"
-                        >
+                        <SubItemLink subItem={subItem}>
                           {" "}
                           <div
                             className={cn("text-xl font-bold text-gray-700 ")}
@@ -251,7 +255,7 @@ const SecDesktopNav = () => {
                           <p className="text-gray-600 text-sm capitalize">
                             {subItem.desc}
                           </p>
-                        </Link>
+                        </SubItemLink>
                       </NavigationMenuItem>
                     ))}
                   </NavigationMenuList>
