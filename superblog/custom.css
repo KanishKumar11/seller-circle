@@ -19,3 +19,24 @@ body {
   font-family: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
 }
+
+/* ---- Blog cards: match the main site's BlogCard (white, sky border, shadow, Read More bar) ---- */
+main article.group {
+  background: #fff; border: 1px solid var(--color-secondary); border-radius: 0; padding: 0;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); transition: box-shadow .2s ease;
+}
+main article.group:hover { background: #fff; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); }
+main article.group h1, main article.group h2 { text-transform: uppercase; font-weight: 800; color: #111827; letter-spacing: 0; }
+main article.group p { color: #374151; }
+main article.group span.rounded-selector {
+  background: var(--color-secondary); color: #fff; border-radius: 9999px; padding: .3rem 1.1rem; font-weight: 600;
+}
+main article.group:not(.overflow-hidden) > a { padding: 1.5rem 1.5rem 0; }
+main article.group:not(.overflow-hidden) > a::after {
+  content: "Read More"; display: block; margin: 1.5rem -1.5rem 0; padding: .75rem 1.25rem; text-align: center;
+  background: var(--color-secondary); color: #f1f5f9; font-size: .75rem; font-weight: 700; text-transform: uppercase;
+}
+main section.rounded-box { background: #fff; border: 1px solid var(--color-secondary); border-radius: 0; box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); }
+main section.rounded-box li a:hover { background: rgba(11,173,250,.08); }
+main section.rounded-box li a span.font-bold { color: #111827; }
+main article.group h1 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; }
