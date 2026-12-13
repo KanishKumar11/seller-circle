@@ -41,4 +41,33 @@
 <div class="sc-copy">Copyright &copy; 2020 Seller Circle. All Rights Reserved.</div>
 </div>
 </footer>
-<script>(function(){function f(){var s=document.getElementById("sc-sec");if(s)s.classList.toggle("sc-show",window.scrollY>200)}if(!window.__scNav){window.__scNav=1;window.addEventListener("scroll",f,{passive:true});document.addEventListener("turbo:load",f);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#sc-drawer a"),t=document.getElementById("sc-nav-toggle");if(a&&t)t.checked=false})}f()})();</script>
+<script>(function(){function f(){var s=document.getElementById("sc-sec");if(s)s.classList.toggle("sc-show",window.scrollY>200)}if(!window.__scNav){window.__scNav=1;window.addEventListener("scroll",f,{passive:true});document.addEventListener("turbo:load",f);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#sc-drawer a"),t=document.getElementById("sc-nav-toggle");if(a&&t)t.checked=false})}f()})();(function(){
+  function key(u){return String(u||"").replace(/[?#].*$/,"").replace(/\/$/,"");}
+  function enrich(){
+    var m=window.__scFeed; if(!m) return;
+    document.querySelectorAll("main article.group:not(.overflow-hidden) > a").forEach(function(a){
+      if(a.querySelector(".sc-img")) return;
+      var p=m[key(a.href)]; if(!p||!p.img) return;
+      var d=document.createElement("div"),i=document.createElement("img");
+      d.className="sc-img"; i.src=p.img; i.alt=""; i.loading="lazy"; d.appendChild(i); a.insertBefore(d,a.firstChild);
+    });
+    document.querySelectorAll("main section.rounded-box li > a").forEach(function(a){
+      if(a.querySelector(".sc-desc")) return;
+      var p=m[key(a.href)], s=a.querySelector(":scope > span"); if(!p||!p.desc||!s) return;
+      var d=document.createElement("span"); d.className="sc-desc"; d.textContent=p.desc; s.appendChild(d);
+    });
+  }
+  function load(){
+    if(window.__scFeed){enrich();return;}
+    fetch("/blog/rss.xml").then(function(r){return r.text();}).then(function(t){
+      var x=new DOMParser().parseFromString(t,"text/xml"),m={};
+      x.querySelectorAll("item").forEach(function(it){
+        var l=it.querySelector("link"),d=it.querySelector("description"),e=it.querySelector("enclosure");
+        var img=e?e.getAttribute("url"):"";
+        if(l) m[key(l.textContent)]={desc:d?d.textContent.trim():"",img:/^https:\/\//.test(img)?img:""};
+      });
+      window.__scFeed=m; enrich();
+    }).catch(function(){});
+  }
+  document.addEventListener("turbo:load",load); load();
+})();</script>
