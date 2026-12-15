@@ -2,6 +2,8 @@ import React from "react";
 import Marquee from "../ui/marquee";
 import Image from "next/image";
 const marqueeItem = [
+  "/images/s11.webp",
+  "/images/s12.webp",
   "/images/s1.webp",
   "/images/s2.webp",
   "/images/s3.webp",
