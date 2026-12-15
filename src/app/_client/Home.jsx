@@ -8,6 +8,7 @@ import Image from "next/image";
 import useIsMobile from "@/hooks/useIsMobile";
 import HomeMobile from "@/components/HomeMobile";
 import Head from "next/head";
+import LatestBlogs from "@/components/sections/LatestBlogs";
 
 // Dynamic imports for desktop devices
 const HorizontalTestimonials = dynamic(
@@ -43,12 +44,12 @@ const Works = dynamic(() => import("@/components/sections/Works"), {
   ssr: false,
 });
 
-const Home = () => {
+const Home = ({ posts = [] }) => {
   const isMobile = useIsMobile();
 
   // Conditionally render based on device type
   if (isMobile) {
-    return <HomeMobile />;
+    return <HomeMobile posts={posts} />;
   }
 
   return (
@@ -105,7 +106,7 @@ const Home = () => {
         <HorizontalTestimonials />
 
         <LazyLoadComponent component={Creative} />
-        {/* <LazyLoadComponent component={Blogs} /> */}
+        <LatestBlogs posts={posts} />
         <Footer />
       </div>
     </>

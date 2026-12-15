@@ -1,5 +1,8 @@
 import React from "react";
 import Home from "./_client/Home";
+import { getLatestPosts } from "@/lib/blog";
+
+export const revalidate = 3600;
 export const metadata = {
   title: "Seller Circle | Amazon Growth, Advertising & Creative Services",
   description:
@@ -22,10 +25,11 @@ export const metadata = {
   },
 };
 
-function page() {
+async function page() {
+  const posts = await getLatestPosts(3);
   return (
     <div>
-      <Home />
+      <Home posts={posts} />
     </div>
   );
 }

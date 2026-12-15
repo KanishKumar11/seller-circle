@@ -15,8 +15,9 @@ import Why from "@/components/sections/Why";
 // import Blogs from "@/components/sections/Blogs";
 import Works from "@/components/sections/Works";
 import HorizontalTestimonials from "./HorizontalTestimonials";
+import LatestBlogs from "@/components/sections/LatestBlogs";
 
-const HomeMobile = () => {
+const HomeMobile = ({ posts = [] }) => {
   return (
     <div className="relative z-10">
       <div className="relative">
@@ -67,7 +68,7 @@ const HomeMobile = () => {
       <Client />
       <HorizontalTestimonials />
       <Creative />
-      {/* <Blogs /> */}
+      <LatestBlogs posts={posts} />
       <Footer />
     </div>
   );
