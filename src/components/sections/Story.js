@@ -4,7 +4,7 @@ import LiIcon from "@/components/LiIcon";
 import { IoThunderstormOutline } from "react-icons/io5";
 import { MdOutlineElectricBolt } from "react-icons/md";
 
-const Details = ({ year, text, t1, t2, t3, t4, id, month }) => {
+const Details = ({ year, text, t1, t2, t3, t4, t5, t6, id, month }) => {
   const ref = useRef(null);
   const visible = id % 2;
   return (
@@ -80,6 +80,22 @@ const Details = ({ year, text, t1, t2, t3, t4, id, month }) => {
                   {t4}
                 </li>
               )}
+              {t5 && (
+                <li className="flex gap-2 items-start my-2">
+                  <div className="text-xl mt-2 h-full w-max text-background ">
+                    <MdOutlineElectricBolt />
+                  </div>{" "}
+                  {t5}
+                </li>
+              )}
+              {t6 && (
+                <li className="flex gap-2 items-start my-2">
+                  <div className="text-xl mt-2 h-full w-max text-background ">
+                    <MdOutlineElectricBolt />
+                  </div>{" "}
+                  {t6}
+                </li>
+              )}
             </ul>
           )}
         </div>
@@ -145,6 +161,22 @@ const Details = ({ year, text, t1, t2, t3, t4, id, month }) => {
                     <MdOutlineElectricBolt />
                   </div>{" "}
                   {t4}
+                </li>
+              )}
+              {t5 && (
+                <li className="flex gap-2 items-start my-2">
+                  <div className="text-xl mt-2 h-full w-max text-background ">
+                    <MdOutlineElectricBolt />
+                  </div>{" "}
+                  {t5}
+                </li>
+              )}
+              {t6 && (
+                <li className="flex gap-2 items-start my-2">
+                  <div className="text-xl mt-2 h-full w-max text-background ">
+                    <MdOutlineElectricBolt />
+                  </div>{" "}
+                  {t6}
                 </li>
               )}
             </ul>
@@ -268,6 +300,24 @@ const OurStory = () => {
             t3="Amazon Ads Catalyst Winner for Q1, Q2, Q3 & Q4"
             t4="$100 Mn Advertising Spend managed"
             id="14"
+          />
+          <Details
+            year="2024"
+            t1="Amazon Ads Advanced Partner Status"
+            t2="150+ D2C brands scaled through full-service growth management"
+            t3="Amazon Ads Catalyst Winner – Q1, Q2 & H2"
+            t4="Started Amazon DSP as a service for brands"
+            id="15"
+          />
+          <Details
+            year="2025"
+            t1="Recognized by Startup India"
+            t2="E4M Awards 2025 Winner – Best PPC Campaign"
+            t3="Retained Amazon Advanced Ads Partner Status"
+            t4="Featured on Amazon Ads YouTube"
+            t5="Multi-city roadshow with Amazon Ads"
+            t6="Amazon Ads APAC Finalist – Amazon Global Awards (Unboxed)"
+            id="16"
           />
         </ul>
       </div>

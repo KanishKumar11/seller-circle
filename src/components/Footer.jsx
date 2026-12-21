@@ -39,7 +39,7 @@ const Footer = () => {
               height={500}
               className="max-lg:w-[110px] w-[180px] h-[140px] max-lg:h-[80px]"
             />
-            Top 1%: A testament to our continued performance.
+            Top 1%: A Testament To Our Continued Performance.
           </div>
           <div className="lg:w-[40%] flex items-center justify-center">
             <Image src="/logo.svg" alt="" width={350} height={200} />
@@ -49,7 +49,7 @@ const Footer = () => {
         {/* <div className="flex flex-wrap max-lg:items-center max-lg:justify-center gap-5">
           <div className="lg:w-[55%] text-white font-bold flex-row p-5 flex text-3xl bg-[#0BADFA] items-center justify-center drop-shadow-xl rounded-[19px]">
             <Image src="/images/1.svg" alt="" width={230} height={160} />
-            Top 1%: A testament to our continued performance.
+            Top 1%: A Testament To Our Continued Performance.
           </div>
           <div className="lg:w-[40%] flex items-center justify-center">
             <Image src="/logo.svg" alt="" width={400} height={200} />
@@ -173,9 +173,9 @@ const Footer = () => {
                             OUR PHONE:
                           </div>
                         </div>
-                        <Link href="tel:+9108041688315">
+                        <Link href="tel:+918123096999">
                           <div className=" text-white flex-col flex text-base">
-                            +91 080 4168 8315
+                            +91 812 309 6999
                           </div>
                         </Link>
                       </div>
