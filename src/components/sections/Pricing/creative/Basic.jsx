@@ -181,7 +181,7 @@ const additionalFaq = [
   },
   {
     question: "Is there any additional cost for using certain modules?",
-    answer: "No, the package pricing includes all standard modules listed.",
+    answer: "No, the $50 per ASIN includes all standard modules listed.",
   },
   {
     question: "What does '2 Iterations' mean?",
@@ -269,8 +269,12 @@ const Basic = ({ IN }) => {
               <div className="text-background border-2 border-background rounded-md border-dashed p-5 py-2 text-2xl uppercase font-extrabold text-center">
                 BASIC A+ CONTENT
               </div>
-              <div className="bg-background p-5 rounded-xl text-white text-xl font-bold ">
-                Contact for pricing</div>{" "}
+              <div className="hidden bg-background p-5 rounded-xl text-white text-xl font-bold ">
+                Package Starts from{" "}
+                <span className="font-bold text-4xl">
+                  {IN ? " ₹ 1200" : " $75"}
+                </span>
+              </div>{" "}
               <Pricing services={["Basic A+ Content"]} formType="basicA+" />
             </div>{" "}
           </div>
