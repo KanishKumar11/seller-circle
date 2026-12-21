@@ -80,6 +80,8 @@ const Socials = () => {
             </div>
           </div>
         </Link>
+      </div>
+      <div className="basis-full flex flex-row flex-wrap items-center justify-center gap-6 lg:gap-10">
         <div
         // initial={{ y: "100px", opacity: 0 }}
         // whileInView={{ y: 0, opacity: 100 }}
@@ -96,21 +98,32 @@ const Socials = () => {
             />
           </div>
         </div>
+        <div>
+          <div className="flex items-center gap-3 text-base font-semibold cursor-pointer">
+            <Image
+              src="/images/full-funnel-winner.webp"
+              alt="Amazon Ads Full-Funnel Advertising Award Winner 2026 | India"
+              width={400}
+              height={90}
+              className="h-16 w-auto"
+            />
+          </div>
+        </div>
+        <motion.div
+          initial={{ y: 100, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 100 }}
+          viewport={{ once: true }}
+          transition={{ delay: 1 }}
+        >
+          <Image
+            src="/images/1.png"
+            alt=""
+            width={500}
+            height={500}
+            className="h-[110px] w-auto"
+          />
+        </motion.div>
       </div>
-      <motion.div
-        initial={{ y: 100, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 100 }}
-        viewport={{ once: true }}
-        transition={{ delay: 1 }}
-      >
-        <Image
-          src="/images/1.png"
-          alt=""
-          width={500}
-          height={500}
-          className="h-[150px] w-auto"
-        />
-      </motion.div>
     </div>
   );
 };
