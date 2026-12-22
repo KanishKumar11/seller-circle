@@ -169,6 +169,19 @@ const OurStory = () => {
         />
         <ul className="w-full flex-col flex items-start justify-between ml-4 xs:ml-2">
           <Details
+            year="2026"
+            t1="Amazon Full Funnel Advertising APAC – Finalist"
+            t2="Amazon Full Funnel Advertising – India Winner"
+            t3="Multi-City Roadshows with Amazon"
+            id="0"
+          />
+          <Details
+            year=""
+            t1="E4M Digital Analytics Award"
+            t2="E4M Best PPC Campaign Award"
+            id="0"
+          />
+          <Details
             year="2025"
             t1="Recognized by Startup India"
             t2="E4M Awards 2025 Winner – Best PPC Campaign"

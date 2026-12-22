@@ -54,7 +54,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="flex flex-col items-center lg:items-end gap-3">
+          <div className="flex flex-col items-center lg:items-start gap-3">
             <Image
               src="/images/full-funnel-winner.webp"
               alt="Amazon Ads Full-Funnel Advertising Award Winner 2026 | India"
@@ -67,7 +67,7 @@ const Footer = () => {
                 src="/images/APAC award white logo.png"
                 alt="Amazon Ads Seasonal Sales Strategy Award Finalist 2025 | APAC"
                 fill
-                className="object-contain lg:object-right"
+                className="object-contain lg:object-left"
               />
             </div>
           </div>
